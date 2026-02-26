@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Formulario Categoría</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<header>
+    <h1>Formulario de Categoría</h1>
+</header>
+
+<nav>
+    <a th:href="@{/categorias}">Volver</a>
+</nav>
+
+<hr>
+
+<form th:action="@{/categorias/guardar}" th:object="${categoria}" method="post">
+
+    <input type="hidden" th:field="*{idCategoria}">
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{nombre}" required>
+    <br><br>
+
+    <button type="submit">Guardar</button>
+</form>
+
+<hr>
+
+<footer>
+    <p>Salón de Belleza</p>
+</footer>
+
+</body>
+</html>
