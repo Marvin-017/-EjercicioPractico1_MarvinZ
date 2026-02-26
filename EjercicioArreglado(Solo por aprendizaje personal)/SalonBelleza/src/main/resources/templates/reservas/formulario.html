@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/layout :: head}"></head>
+<body class="d-flex flex-column min-vh-100">
+
+    <div th:replace="~{layout/layout :: header}"></div>
+
+    <main class="container my-5 flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white">
+                        <h3 class="mb-0" th:text="${reserva.id != null} ? 'Editar Reserva' : 'Nueva Reserva'">Formulario</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <form th:action="@{/reservas/guardar}" th:object="${reserva}" method="post">
+                            <input type="hidden" th:field="*{id}">
+
+                            <div class="mb-3">
+                                <label for="nombreCliente" class="form-label">Nombre del Cliente</label>
+                                <input type="text" class="form-control" id="nombreCliente" th:field="*{nombreCliente}" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="fecha" class="form-label">Fecha de la Cita</label>
+                                <input type="date" class="form-control" id="fecha" th:field="*{fecha}" required>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="servicio" class="form-label">Servicio a Realizar</label>
+                                <select class="form-select" id="servicio" th:field="*{servicio.id}" required>
+                                    <option value="">-- Seleccione un Servicio --</option>
+                                    <option th:each="serv : ${servicios}" 
+                                            th:value="${serv.id}" 
+                                            th:text="${serv.nombre} + ' (₡' + ${serv.precio} + ')'"></option>
+                                </select>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <a th:href="@{/reservas}" class="btn btn-secondary">Cancelar</a>
+                                <button type="submit" class="btn btn-success">Guardar Reserva</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div th:replace="~{layout/layout :: footer}"></div>
+</body>
+</html>
